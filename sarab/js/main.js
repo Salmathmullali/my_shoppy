@@ -195,8 +195,8 @@ function openMenuPop(card) {
         price + (old ? '<small style="color:#ccc;text-decoration:line-through;margin-left:8px;font-size:1rem;">' + old + '</small>' : '');
 
     document.getElementById('mpMeta').innerHTML =
-        '<div class="mpm"><div class="mpmv">' + cal + ' kcal</div><div class="mpml">Calories</div></div>' +
-        '<div class="mpm"><div class="mpmv">' + time + ' min</div><div class="mpml">Prep Time</div></div>' +
+        '<div class="mpm"><div class="mpmv">' + cal + '</div><div class="mpml">Material</div></div>' +
+        '<div class="mpm"><div class="mpmv">' + time + '</div><div class="mpml">Fit</div></div>' +
         '<div class="mpm"><div class="mpmv">' + rating + '/5</div><div class="mpml">Rating</div></div>';
 
     document.getElementById('mpTags').innerHTML =
@@ -275,10 +275,10 @@ document.getElementById('mpAddCart').addEventListener('click', function() {
 
 document.getElementById('resBtn').addEventListener('click', function() {
     var btn = this;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Requesting...';
     btn.disabled = true;
     setTimeout(function() {
-        btn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Reservation';
+        btn.innerHTML = '<i class="fas fa-calendar-check"></i> Request an Appointment';
         btn.disabled = false;
         var ok = document.getElementById('resOk');
         ok.style.display = 'block';
