@@ -1,0 +1,1 @@
+Add your six fashion model photos to this folder, for example model-01.jpg through model-06.jpg. Then enter those relative paths in sarab/js/model-gallery-config.js. The gallery uses labeled soft-luxury placeholders until you add photos.

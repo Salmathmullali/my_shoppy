@@ -50,7 +50,7 @@
          ============================================================ -->
       <nav class="navbar navbar-expand-lg" id="nav">
          <div class="container">
-            <a class="navbar-brand" href="#">
+                  <a class="navbar-brand" href="index.html">
                <div class="blogo">
                   <div class="bico"><i class="fas fa-shirt"></i></div>
                   <div>
@@ -59,14 +59,14 @@
                   </div>
                </div>
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-label="Toggle navigation" aria-controls="navmenu" aria-expanded="false">
             <i class="fas fa-bars" style="color:var(--primary);font-size:1.35rem;"></i>
             </button>
             <div class="collapse navbar-collapse" id="navmenu">
                <ul class="navbar-nav mx-auto">
                   <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
                   <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                  <li class="nav-item"><a class="nav-link" href="#menu">Collections</a></li>
+                  <li class="nav-item"><a class="nav-link" href="gallery.html">Collections</a></li>
                   <li class="nav-item"><a class="nav-link" href="#menu">New Arrivals</a></li>
                   <li class="nav-item"><a class="nav-link" href="#contact-section">Style Services</a></li>
                   <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
@@ -75,7 +75,7 @@
                <div class="d-flex align-items-center gap-1">
                   <!-- FIX 1: Search button -->
                   <button id="navSearchBtn" title="Search"><i class="fas fa-search"></i></button>
-                  <a href="#menu" class="nav-link nav-cta"><i class="fas fa-shopping-bag me-1"></i>Shop Now</a>
+                  <a href="gallery.html" class="nav-link nav-cta"><i class="fas fa-shopping-bag me-1"></i>Shop Now</a>
                </div>
             </div>
          </div>
@@ -94,25 +94,25 @@
             <!-- Categories inside search box -->
             <div class="sovcats">
                <div class="sovcat active" data-cat="all">
-                  <img src="img/menu/1.jpg" alt="Fashion collection"/>All Collections
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>All Collections
                </div>
                <div class="sovcat" data-cat="dresses">
-                  <img src="img/menu/1.jpg" alt="Dresses"/>Dresses
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>Dresses
                </div>
                <div class="sovcat" data-cat="tops">
-                  <img src="img/menu/2.jpg" alt="Tops and shirts"/>Tops &amp; Shirts
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>Tops &amp; Shirts
                </div>
                <div class="sovcat" data-cat="trousers">
-                  <img src="img/menu/3.jpg" alt="Trousers and pants"/>Trousers &amp; Pants
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>Trousers &amp; Pants
                </div>
                <div class="sovcat" data-cat="coordsets">
-                  <img src="img/menu/4.jpg" alt="Co-ord sets"/>Co-ord Sets
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>Co-ord Sets
                </div>
                <div class="sovcat" data-cat="accessories">
-                  <img src="img/menu/5.jpg" alt="Fashion accessories"/>Accessories
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>Accessories
                </div>
                <div class="sovcat" data-cat="handbags">
-                  <img src="img/menu/6.jpg" alt="Handbags"/>Handbags
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>Handbags
                </div>
             </div>
             <div class="sovtrend">
@@ -143,7 +143,7 @@
                   <h1 class="htitle">Discover <span class="hl">Your Style</span><br/>for Every Moment</h1>
                   <p class="hdesc">Explore timeless outfits, trend-led dresses and stylish accessories made to complement your everyday look.</p>
                   <div class="d-flex flex-wrap gap-3 mb-2">
-                     <a href="#menu" class="btn-red"><i class="fas fa-shopping-bag"></i>Shop Collection</a>
+                     <a href="gallery.html" class="btn-red"><i class="fas fa-shopping-bag"></i>Shop Collection</a>
                      <!-- FIX 2: Magnific popup video trigger -->
 					 <a href="https://www.youtube.com/watch?v=RXv_uIN6e-Y" class="magnific_popup btn-play popup-youtube">
 						<div class="pico"><i class="fas fa-play"></i></div>
@@ -161,22 +161,17 @@
                   </div>
                </div>
                <div class="col-lg-6">
-                  <div style="position:relative;text-align:center;">
-                     <div class="hcircle">
-                        <img src="img/banner-img.jpg" alt="New season fashion look"/>
+                  <div class="hero-model-gallery" id="heroModelGallery" aria-label="Featured fashion looks">
+                     <div class="hcircle" aria-live="polite">
+                        <div class="model-image-placeholder" id="heroModelPlaceholder"><span>Arab Boutique</span><small>Model photo 01</small></div>
+                        <img id="heroModelImage" alt="Featured Arab Boutique fashion look" hidden />
                      </div>
-                     <div class="fcard fc1">
-                        <div class="fcoi r"><i class="fas fa-fire"></i></div>
-                        <div><span class="fcnum">Hot Deal</span><span class="fcsm">30% off today</span></div>
-                     </div>
-                     <div class="fcard fc2">
-                        <div class="fcoi y"><i class="fas fa-star"></i></div>
-                        <div><span class="fcnum">4.9/5</span><span class="fcsm">2k+ reviews</span></div>
-                     </div>
-                     <div class="fcard fc3">
-                        <div class="fcoi g"><i class="fas fa-clock"></i></div>
-                        <div><span class="fcnum">New in</span><span class="fcsm">Effortless style</span></div>
-                     </div>
+                     <button class="model-orbit" type="button" data-model-index="0" aria-label="Show fashion look 1"><span>01</span><img alt="" hidden /></button>
+                     <button class="model-orbit" type="button" data-model-index="1" aria-label="Show fashion look 2"><span>02</span><img alt="" hidden /></button>
+                     <button class="model-orbit" type="button" data-model-index="2" aria-label="Show fashion look 3"><span>03</span><img alt="" hidden /></button>
+                     <button class="model-orbit" type="button" data-model-index="3" aria-label="Show fashion look 4"><span>04</span><img alt="" hidden /></button>
+                     <button class="model-orbit" type="button" data-model-index="4" aria-label="Show fashion look 5"><span>05</span><img alt="" hidden /></button>
+                     <button class="model-orbit" type="button" data-model-index="5" aria-label="Show fashion look 6"><span>06</span><img alt="" hidden /></button>
                   </div>
                </div>
             </div>
@@ -213,49 +208,49 @@
             <div class="row g-3 justify-content-center">
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="0">
                   <div class="catcard active" data-filter="all">
-                     <img class="catimg" src="img/category/1.jpg" alt="Arab Boutique fashion collection"/>
+                     <img class="catimg" src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                      <div class="catnm">All Collections</div>
                      <div class="catct">99 items</div>
                   </div>
                </div>
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="70">
                <div class="catcard" data-filter="dresses">
-                     <img class="catimg" src="img/category/2.jpg" alt="Arab Boutique fashion collection"/>
+                     <img class="catimg" src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                      <div class="catnm">Dresses</div>
                      <div class="catct">24 items</div>
                   </div>
                </div>
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="140">
                <div class="catcard" data-filter="tops">
-                     <img class="catimg" src="img/category/3.jpg" alt="Arab Boutique fashion collection"/>
+                     <img class="catimg" src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                      <div class="catnm">Tops &amp; Shirts</div>
                      <div class="catct">18 items</div>
                   </div>
                </div>
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="210">
                <div class="catcard" data-filter="trousers">
-                     <img class="catimg" src="img/category/4.jpg" alt="Arab Boutique fashion collection"/>
+                     <img class="catimg" src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                      <div class="catnm">Trousers &amp; Pants</div>
                      <div class="catct">15 items</div>
                   </div>
                </div>
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="280">
                <div class="catcard" data-filter="coordsets">
-                     <img class="catimg" src="img/category/5.jpg" alt="Arab Boutique fashion collection"/>
+                     <img class="catimg" src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                      <div class="catnm">Co-ord Sets</div>
                      <div class="catct">12 items</div>
                   </div>
                </div>
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="350">
                <div class="catcard" data-filter="handbags">
-                     <img class="catimg" src="img/category/6.jpg" alt="Arab Boutique fashion collection"/>
+                     <img class="catimg" src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                      <div class="catnm">Handbags</div>
                      <div class="catct">20 items</div>
                   </div>
                </div>
                <div class="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="420">
                   <div class="catcard" data-filter="accessories">
-                     <img class="catimg" src="img/category/6.jpg" alt="Fashion accessories"/>
+                     <img class="catimg" src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                      <div class="catnm">Accessories</div>
                      <div class="catct">16 items</div>
                   </div>
@@ -270,8 +265,8 @@
                <div class="col-lg-5" data-aos="fade-right">
                   <div class="astack">
                      <div class="aexp"><span class="anum">12+</span><small>Years of<br/>Excellence</small></div>
-                     <div class="amain"><img src="img/about1.jpg" alt="Contemporary boutique collection"/></div>
-                     <div class="asm"><img src="img/about2.jpg" alt="Arab Boutique fashion collection"/></div>
+                     <div class="amain"><img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/></div>
+                     <div class="asm"><img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/></div>
                   </div>
                </div>
                <div class="col-lg-7" data-aos="fade-left">
@@ -327,11 +322,11 @@
                <button class="filtbtn" data-f="handbags">Handbags</button>
                <button class="filtbtn" data-f="accessories">Accessories</button>
             </div>
-            <div class="row g-4" id="mgrid">
+            <p id="productStatus" class="sdesc text-center" role="status" hidden></p><div class="row g-4" id="mgrid">
                <!-- CARD 1: Dresses -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="tops" data-aos="fade-up">
                   <div class="mcard"
-                     data-img="img/menu/1.jpg"
+                     data-img="img/fashion-placeholder.svg"
                      data-title="The Everyday Shirt"
                      data-cat="Tops &amp; Shirts"
                      data-price="$48.00" data-old="$58.00"
@@ -340,7 +335,7 @@
                      data-desc="A relaxed, versatile shirt in a clean silhouette. Style it tucked in or wear it loose for effortless everyday dressing."
                      data-tags="New Season,Bestseller,Versatile">
                      <div class="mimg">
-                        <img src="img/menu/1.jpg" alt="Everyday tailored shirt"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="mbdg hot"><i class="fas fa-star"></i> Best Seller</div>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
@@ -361,7 +356,7 @@
                <!-- CARD 2: Tops -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="handbags" data-aos="fade-up" data-aos-delay="80">
                   <div class="mcard"
-                     data-img="img/menu/2.jpg"
+                     data-img="img/fashion-placeholder.svg"
                      data-title="The City Shoulder Bag"
                      data-cat="Handbags"
                      data-price="$88.00" data-old="$110.00"
@@ -370,7 +365,7 @@
                      data-desc="A versatile shoulder bag with a clean silhouette and room for your daily essentials."
                      data-tags="New Season,Versatile,Everyday">
                      <div class="mimg">
-                        <img src="img/menu/2.jpg" alt="City shoulder bag"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="mbdg new"><i class="fas fa-star"></i> New</div>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
@@ -391,7 +386,7 @@
                <!-- CARD 3: Trousers -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="trousers" data-aos="fade-up" data-aos-delay="160">
                   <div class="mcard"
-                     data-img="img/menu/3.jpg"
+                     data-img="img/fashion-placeholder.svg"
                      data-title="Tailored Trousers"
                      data-cat="Trousers &amp; Pants"
                      data-price="$64.00" data-old="$78.00"
@@ -400,7 +395,7 @@
                      data-desc="A modern tailored trouser with a flattering fit and easy styling potential, designed for workdays and weekends."
                      data-tags="Bestseller,Modern Fit,Versatile">
                      <div class="mimg">
-                        <img src="img/menu/3.jpg" alt="Trousers &amp; Pants"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="mbdg"><i class="fas fa-star"></i> Best Seller</div>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
@@ -421,7 +416,7 @@
                <!-- CARD 4: Co-ord Sets -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="coordsets" data-aos="fade-up">
                   <div class="mcard"
-                     data-img="img/menu/4.jpg"
+                     data-img="img/fashion-placeholder.svg"
                      data-title="Modern Co-ord Set"
                      data-cat="Co-ord Sets"
                      data-price="$92.00" data-old=""
@@ -430,7 +425,7 @@
                      data-desc="A polished matching set that makes getting dressed simple, with a relaxed fit for all-day comfort."
                      data-tags="Matching Set,New Season,Versatile">
                      <div class="mimg">
-                        <img src="img/menu/4.jpg" alt="Modern matching co-ord set"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
                      <div class="mbody">
@@ -450,7 +445,7 @@
                <!-- CARD 5: Handbags -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="dresses" data-aos="fade-up" data-aos-delay="80">
                   <div class="mcard"
-                     data-img="img/menu/5.jpg"
+                     data-img="img/fashion-placeholder.svg"
                      data-title="The Evening Dress"
                      data-cat="Dresses"
                      data-price="$118.00" data-old="$145.00"
@@ -459,7 +454,7 @@
                      data-desc="A contemporary dress with a timeless shape, ready for everyday plans and special occasions alike."
                      data-tags="Occasionwear,New Season,Timeless">
                      <div class="mimg">
-                        <img src="img/menu/5.jpg" alt="Evening Dress"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="mbdg new"><i class="fas fa-star"></i> New</div>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
@@ -480,7 +475,7 @@
                <!-- CARD 6: Accessories -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="accessories" data-aos="fade-up" data-aos-delay="160">
                   <div class="mcard"
-                     data-img="img/menu/6.jpg"
+                     data-img="img/fashion-placeholder.svg"
                      data-title="Finishing Touch"
                      data-cat="Accessories"
                      data-price="$32.00" data-old=""
@@ -489,7 +484,7 @@
                      data-desc="A versatile accessory that brings a considered finishing touch to everyday outfits."
                      data-tags="Editor's Pick,Timeless,Easy to Style">
                      <div class="mimg">
-                        <img src="img/menu/6.jpg" alt="Accessories"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="mbdg hot">Editor's Pick</div>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
@@ -509,7 +504,7 @@
                </div>
             </div>
             <!-- end #mgrid -->
-            <div class="text-center mt-5"><a href="#menu" class="btn-red"><i class="fas fa-th-large"></i>Explore All Collections</a></div>
+            <div class="text-center mt-5"><a href="gallery.html" class="btn-red"><i class="fas fa-th-large"></i>Explore All Collections</a></div>
          </div>
       </section>
 	  
@@ -559,7 +554,7 @@
                   <div class="spimgw">
                      <div class="spglow"></div>
                      <div class="sppbdg"><span class="old">$128.00</span><span class="np">$89.60</span></div>
-                     <img src="img/off-img.jpg" alt="New season fashion collection"/>
+                     <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                   </div>
                </div>
             </div>
@@ -580,42 +575,42 @@
             <div class="ggrid" data-aos="fade-up">
                <div class="gitem"
                   data-gi="0"
-                  data-gimg="img/portfolio/work1.jpg"
+                  data-gimg="img/fashion-placeholder.svg"
                   data-gtitle="Everyday Tops &amp; Shirts"
                   data-gdesc="Explore versatile styles and carefully chosen details for effortless everyday dressing.">
-                  <img src="img/portfolio/work1.jpg" alt="Tops &amp; Shirts"/>
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                   <div class="gover"><span><i class="fas fa-expand-alt"></i> Everyday Tops &amp; Shirts</span></div>
                </div>
                <div class="gitem"
                   data-gi="1"
-                  data-gimg="img/portfolio/work2.jpg"
+                  data-gimg="img/fashion-placeholder.svg"
                   data-gtitle="City Shoulder Bag"
                   data-gdesc="Elegant silhouettes and thoughtful details bring a little extra polish to special occasions.">
-                  <img src="img/portfolio/work2.jpg" alt="Handbags"/>
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                   <div class="gover"><span><i class="fas fa-expand-alt"></i> City Shoulder Bag</span></div>
                </div>
                <div class="gitem"
                   data-gi="2"
-                  data-gimg="img/portfolio/work3.jpg"
+                  data-gimg="img/fashion-placeholder.svg"
                   data-gtitle="Modern Trousers &amp; Pants"
                   data-gdesc="Modern tailored pieces bring a polished finish to your everyday wardrobe.">
-                  <img src="img/portfolio/work3.jpg" alt="Trousers &amp; Pants"/>
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                   <div class="gover"><span><i class="fas fa-expand-alt"></i> Modern Trousers &amp; Pants</span></div>
                </div>
                <div class="gitem"
                   data-gi="3"
-                  data-gimg="img/portfolio/work4.jpg"
+                  data-gimg="img/fashion-placeholder.svg"
                   data-gtitle="Occasion Dresses"
                   data-gdesc="Easy-to-style wardrobe staples designed to work across seasons and occasions.">
-                  <img src="img/portfolio/work4.jpg" alt="Dresses"/>
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                   <div class="gover"><span><i class="fas fa-expand-alt"></i> Occasion Dresses</span></div>
                </div>
                <div class="gitem"
                   data-gi="4"
-                  data-gimg="img/portfolio/work5.jpg"
+                  data-gimg="img/fashion-placeholder.svg"
                   data-gtitle="Co-ord Sets"
                   data-gdesc="Matching separates make a confident, pulled-together look simple.">
-                  <img src="img/portfolio/work5.jpg" alt="Co-ord Sets"/>
+                  <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                   <div class="gover"><span><i class="fas fa-expand-alt"></i> Co-ord Sets</span></div>
                </div>
             </div>
@@ -731,7 +726,7 @@
                <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
                   <div class="chcard">
                      <div class="chimg">
-                        <img src="img/chefs/1.jpg" alt="Arab Boutique fashion collection"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
                      </div>
                      <div class="chbody">
@@ -744,7 +739,7 @@
                <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
                   <div class="chcard">
                      <div class="chimg">
-                        <img src="img/chefs/2.jpg" alt="Arab Boutique fashion collection"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
                      </div>
                      <div class="chbody">
@@ -757,7 +752,7 @@
                <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
                   <div class="chcard">
                      <div class="chimg">
-                        <img src="img/chefs/3.jpg" alt="Arab Boutique fashion collection"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
                      </div>
                      <div class="chbody">
@@ -770,7 +765,7 @@
                <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
                   <div class="chcard">
                      <div class="chimg">
-                        <img src="img/chefs/4.jpg" alt="Arab Boutique fashion collection"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="chsoc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
                      </div>
                      <div class="chbody">
@@ -1020,7 +1015,7 @@
                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
                   <div class="blcard">
                      <div class="blimg">
-                        <img src="img/blog/1.jpg" alt="Arab Boutique fashion collection"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="bldatebdg"><span class="bd">14</span><span class="bm">Mar</span></div>
                      </div>
                      <div class="blbody">
@@ -1034,7 +1029,7 @@
                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
                   <div class="blcard">
                      <div class="blimg">
-                        <img src="img/blog/2.jpg" alt="Arab Boutique fashion collection"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="bldatebdg"><span class="bd">28</span><span class="bm">Feb</span></div>
                      </div>
                      <div class="blbody">
@@ -1048,7 +1043,7 @@
                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
                   <div class="blcard">
                      <div class="blimg">
-                        <img src="img/blog/3.jpg" alt="Arab Boutique fashion collection"/>
+                        <img src="img/fashion-placeholder.svg" alt="Fashion photography placeholder"/>
                         <div class="bldatebdg"><span class="bd">05</span><span class="bm">Jan</span></div>
                      </div>
                      <div class="blbody">
@@ -1233,5 +1228,10 @@
       <script src="js/jquery.magnific-popup.min.js"></script>
       <!-- Main js -->
       <script src="js/main.js"></script>
+      <script src="js/model-gallery-config.js"></script>
+      <script src="js/model-gallery.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="js/supabase-config.js"></script>
+      <script src="js/products.js"></script>
    </body>
 </html>

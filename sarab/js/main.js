@@ -263,7 +263,7 @@ document.getElementById('mpAddCart').addEventListener('click', function() {
     var cnt = parseInt(document.getElementById('cartCount').textContent) + mpQty;
     document.getElementById('cartCount').textContent = cnt;
     this.innerHTML = '<i class="fas fa-check"></i> Added to Cart!';
-    this.style.background = 'linear-gradient(135deg,var(--green),#1a4a35)';
+    this.style.background = 'linear-gradient(135deg,var(--primary),var(--secondary))';
     var self = this;
     setTimeout(function() {
         closeMenuPop();
