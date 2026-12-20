@@ -10,7 +10,7 @@ The existing site is a static Arab Boutique fashion affiliate site. Its original
 
 The schema creates `products`, `admin_users`, and the public-read `product-images` Storage bucket. RLS lets visitors read published products and lets only UUIDs listed in `admin_users` manage products/images. The bucket accepts JPEG, PNG, WebP and AVIF images up to 5 MB. Products store public image URLs; old images are not automatically deleted on edit because a URL might still be shared by another product. Product deletion attempts to remove its associated images after the database row is deleted.
 
-For the animated hero, add six model photos under `sarab/img/models/` and enter their paths in [`sarab/js/model-gallery-config.js`](sarab/js/model-gallery-config.js), in the desired order. For example, set the first `src` to `img/models/model-01.jpg`. Set `central` only if you want a different opening image. Blank paths display the built-in warm editorial placeholders; replace them when your own images are ready.
+The hero image paths are configured in [`sarab/js/model-gallery-config.js`](sarab/js/model-gallery-config.js). The opening image currently uses `img/models/product-item-10.jpg`; the six orbit images use `product-item-3.jpg` through `product-item-8.jpg`. Replace those values to use other photos. The gallery keeps the current center image if a later file fails to load.
 
 Only fashion-relevant fields are included: name, category, description, prices/currency, images, sizes/colours, affiliate URL, featured/best-seller and publication flags. The site does not create visitor accounts. Without configured keys, the homepage preserves its template sample cards and the admin/details pages show setup states.
 

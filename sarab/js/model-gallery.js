@@ -2,125 +2,130 @@
   var gallery = document.getElementById('heroModelGallery');
   if (!gallery) return;
 
-  var config = window.ARAB_MODEL_GALLERY || { models: [] };
-  var models = (config.models || []).slice(0, 6);
+  var config = window.ARAB_MODEL_GALLERY || {};
+  var models = Array.isArray(config.models) ? config.models.slice(0, 6) : [];
   var circles = Array.from(gallery.querySelectorAll('.model-orbit'));
-  var mainImage = document.getElementById('heroModelImage');
   var placeholder = document.getElementById('heroModelPlaceholder');
-  var loaded = new Array(models.length).fill(false);
-  var transitioned = new Array(models.length).fill(false);
-  var activeTimer = 0;
-  var returnTimer = 0;
-  var loopTimer = 0;
-  var selected = -1;
+  var frontImage = document.getElementById('heroModelImage');
+  var backImage = document.getElementById('heroModelImageNext');
+  var imageCache = new Map();
+  var activeIndex = -1;
+  var nextIndex = 0;
+  var cycleTimer = 0;
+  var crossfadeTimer = 0;
+  var orbitDuration = Math.max(12000, Number(config.orbitDurationMs) || 36000);
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function showMain(index) {
-    var model = models[index];
-    if (!model) return;
-    transitioned[index] = true;
-    if (placeholder) {
-      placeholder.querySelector('small').textContent = model.label || ('Model photo ' + String(index + 1).padStart(2, '0'));
-      placeholder.hidden = loaded[index];
+  function preload(source) {
+    if (!source) return Promise.reject(new Error('No image source configured.'));
+    if (!imageCache.has(source)) {
+      imageCache.set(source, new Promise(function (resolve, reject) {
+        var image = new Image();
+        image.onload = function () { resolve(image); };
+        image.onerror = function () { reject(new Error('Image failed to load: ' + source)); };
+        image.src = source;
+      }));
     }
-    if (!model.src || !loaded[index]) {
-      mainImage.hidden = true;
-      return;
-    }
-    mainImage.classList.add('is-changing');
-    mainImage.src = model.src;
-    mainImage.hidden = false;
-    requestAnimationFrame(function () { mainImage.classList.remove('is-changing'); });
+    return imageCache.get(source);
   }
 
-  function activate(index) {
-    if (!models.length) return;
-    selected = (index + models.length) % models.length;
-    window.clearTimeout(activeTimer);
-    window.clearTimeout(returnTimer);
-    if (reducedMotion.matches) {
-      circles.forEach(function (circle) {
-        circle.classList.remove('is-active', 'is-selected');
-        circle.setAttribute('aria-pressed', 'false');
-      });
-      showMain(selected);
-      return;
-    }
-    circles.forEach(function (circle, i) {
-      circle.classList.toggle('is-active', i === selected);
-      circle.classList.remove('is-selected');
-      circle.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
+  function setActive(index) {
+    if (activeIndex >= 0 && circles[activeIndex]) circles[activeIndex].classList.remove('is-active');
+    activeIndex = index;
+    if (circles[activeIndex]) circles[activeIndex].classList.add('is-active');
+  }
+
+  function showFallback(label) {
+    placeholder.querySelector('small').textContent = label || 'Featured fashion look';
+    placeholder.hidden = false;
+    frontImage.hidden = true;
+    backImage.hidden = true;
+  }
+
+  function showInitial() {
+    var opening = config.central || {};
+    placeholder.querySelector('small').textContent = opening.label || 'Featured fashion look';
+    preload(opening.src).then(function (loadedImage) {
+      frontImage.src = loadedImage.src;
+      frontImage.alt = opening.label || 'Featured Arab Boutique fashion look';
+      frontImage.hidden = false;
+      frontImage.classList.add('is-current');
+      placeholder.hidden = true;
+    }).catch(function () {
+      showFallback(opening.label);
     });
-    activeTimer = window.setTimeout(function () { showMain(selected); }, 650);
-    returnTimer = window.setTimeout(function () {
-      if (selected === index) {
-        circles[index].classList.remove('is-active');
-        circles[index].classList.add('is-selected');
-      }
-    }, 1500);
+  }
+
+  function transitionTo(index) {
+    var model = models[index];
+    if (!model) return;
+    preload(model.src).then(function (loadedImage) {
+      window.clearTimeout(crossfadeTimer);
+      backImage.src = loadedImage.src;
+      backImage.alt = model.label || 'Featured Arab Boutique fashion look';
+      backImage.hidden = false;
+      backImage.removeAttribute('aria-hidden');
+      backImage.classList.remove('is-current');
+      void backImage.offsetWidth;
+      backImage.classList.add('is-current');
+      frontImage.classList.remove('is-current');
+      frontImage.setAttribute('aria-hidden', 'true');
+      placeholder.hidden = true;
+
+      crossfadeTimer = window.setTimeout(function () {
+        frontImage.hidden = true;
+        frontImage.classList.remove('is-current');
+        var previous = frontImage;
+        frontImage = backImage;
+        backImage = previous;
+      }, reducedMotion.matches ? 0 : 850);
+    }).catch(function () {
+      if (circles[index]) circles[index].classList.add('image-unavailable');
+      // Keep the current central photo visible if a later photo cannot load.
+    });
   }
 
   circles.forEach(function (circle, index) {
     var model = models[index];
-    var thumb = circle.querySelector('img');
-    if (!model) { circle.hidden = true; return; }
-    circle.setAttribute('aria-label', 'Show ' + (model.label || ('fashion look ' + (index + 1))));
-    circle.addEventListener('click', function () {
-      activate(index);
-      window.clearTimeout(loopTimer);
-      if (!reducedMotion.matches) loopTimer = window.setTimeout(function () { activate((selected + 1) % models.length); scheduleNext(); }, 3200);
+    var image = circle.querySelector('img');
+    var label = circle.querySelector('span');
+    if (!model) {
+      circle.hidden = true;
+      return;
+    }
+    label.textContent = String(index + 1).padStart(2, '0');
+    preload(model.src).then(function (loadedImage) {
+      image.src = loadedImage.src;
+      image.hidden = false;
+      label.hidden = true;
+    }).catch(function () {
+      circle.classList.add('image-unavailable');
+      label.hidden = false;
+      label.textContent = String(index + 1).padStart(2, '0');
     });
-    if (model.src) {
-      var preload = new Image();
-      preload.onload = function () {
-        loaded[index] = true;
-        thumb.src = model.src;
-        thumb.hidden = false;
-        circle.classList.add('has-image');
-        if (selected === index && transitioned[index]) showMain(index);
-      };
-      preload.onerror = function () { loaded[index] = false; };
-      preload.src = model.src;
-    }
   });
 
-  function scheduleNext() {
-    window.clearTimeout(loopTimer);
-    if (reducedMotion.matches || models.length < 2) return;
-    loopTimer = window.setTimeout(function () {
-      activate((selected + 1) % models.length);
-      scheduleNext();
-    }, 3200);
+  function finishOrbit() {
+    if (reducedMotion.matches || !models.length) return;
+    setActive(nextIndex);
+    transitionTo(nextIndex);
+    nextIndex = (nextIndex + 1) % models.length;
+    cycleTimer = window.setTimeout(finishOrbit, orbitDuration);
   }
 
-  if (models.length) {
-    var opening = models.findIndex(function (model) { return model.src; });
-    if (config.central) {
-      var openingImage = new Image();
-      openingImage.onload = function () {
-        mainImage.src = config.central;
-        mainImage.hidden = false;
-        placeholder.hidden = true;
-      };
-      openingImage.src = config.central;
-    }
-    if (reducedMotion.matches) {
-      selected = opening >= 0 ? opening : 0;
-      showMain(selected);
-    } else {
-      activate(0);
-      scheduleNext();
-    }
+  showInitial();
+  if (models.length && !reducedMotion.matches) {
+    setActive(0);
+    cycleTimer = window.setTimeout(finishOrbit, orbitDuration);
   }
 
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', function () {
-    window.clearTimeout(activeTimer);
-    window.clearTimeout(loopTimer);
-    window.clearTimeout(returnTimer);
-    if (!reducedMotion.matches && models.length > 1) { activate((selected + 1) % models.length); scheduleNext(); }
-    if (reducedMotion.matches && selected >= 0) {
-      circles.forEach(function (circle) { circle.classList.remove('is-active'); });
-      showMain(selected);
-    }
-  });
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener('change', function () {
+      window.clearTimeout(cycleTimer);
+      if (reducedMotion.matches) setActive(-1);
+      else if (models.length) {
+        cycleTimer = window.setTimeout(finishOrbit, orbitDuration);
+      }
+    });
+  }
 }());
